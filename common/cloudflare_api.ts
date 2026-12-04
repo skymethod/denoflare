@@ -3461,6 +3461,17 @@ export async function updateVpcService(opts: { accountId: string, apiToken: stri
 
 //#endregion
 
+//#region Billing
+
+// https://developers.cloudflare.com/api/resources/billing/subresources/usage/methods/get_account_usage_v2/
+export async function getAccountUsage(opts: { accountId: string, apiToken: string }): Promise<unknown[]> {
+    const { accountId, apiToken } = opts;
+    const url = new URL(`${computeAccountBaseUrl(accountId)}/billable-usage`);
+    return (await execute<unknown[]>('getAccountUsage', 'GET', url.toString(), apiToken)).result;
+}
+
+//#endregion
+
 export class CloudflareApi {
     static DEBUG = false;
     static URL_TRANSFORMER: (url: string) => string = v => v;
