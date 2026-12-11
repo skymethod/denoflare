@@ -1,5 +1,5 @@
 import { commandOptionsForConfig, loadConfig, resolveProfile } from './config_loader.ts';
-import { CloudflareApi, HyperdriveOriginInput, createHyperdriveConfig, createLogpushJob, createPubsubBroker, createPubsubNamespace, createQueue, createR2Bucket, deleteHyperdriveConfig, deleteLogpushJob, deletePubsubBroker, deletePubsubNamespace, deletePubsubRevocations, deleteQueue, deleteR2Bucket, deleteTraceWorker, deleteWorkersDomain, generatePubsubCredentials, getAccountDetails, getAsnOverview, getAsns, getKeyMetadata, getKeyValue, getPubsubBroker, getQueue, getR2BucketUsageSummary, getUser, getWorkerAccountSettings, getWorkerServiceMetadata, getWorkerServiceScript, getWorkerServiceSubdomainEnabled, getWorkersSubdomain, listAccounts, listDurableObjects, listDurableObjectsNamespaces, listFlags, listHyperdriveConfigs, listKVNamespaces, listKeys, listLogpushJobs, listMemberships, listAiModels, listPubsubBrokerPublicKeys, listPubsubBrokers, listPubsubNamespaces, listPubsubRevocations, listQueues, listR2Buckets, listScripts, listTraceWorkers, listUserBillingHistory, listWorkerDeployments, listWorkersDomains, listZones, putKeyValue, putWorkerAccountSettings, putWorkersDomain, queryAnalyticsEngine, revokePubsubCredentials, runAiModel, setTraceWorker, setWorkerServiceSubdomainEnabled, updateHyperdriveConfig, updateLogpushJob, updatePubsubBroker, verifyToken, listWorkerVersionedDeployments, updateScriptVersionAllocation, Rule, ackQueueMessages, queryKvRequestAnalytics, queryKvStorageAnalytics, updateQueue, createQueueConsumer, NewQueueConsumer, listQueueConsumers, updateQueueConsumer, deleteQueueConsumer, previewQueueMessages, sendQueueMessage, listR2EventNotificationRules, createR2EventNotificationRule, EventNotificationRuleInput, deleteR2EventNotificationRule, R2EvenNotificationAction, listPipelines, createPipeline, PipelineConfig, PipelineCompressionType, getPipeline, updatePipeline, Pipeline, deletePipeline, PipelineTransformConfig, listContainersApplications, getContainersApplication, getContainersCustomer, generateContainersImageRegistryCredentials, createContainersApplication, createContainersImageRegistry, ContainersApplicationSchedulingPolicy, ContainersApplicationInput, deleteContainersApplication, ContainersImageRegistryCredentialPermission, CLOUDFLARE_MANAGED_REGISTRY, getBrowserContent, BrowserContentRequest, BrowserJsonRequest, getBrowserJson, BrowserLinksRequest, getBrowserLinks, getBrowserMarkdown, getBrowserPdf, BrowserElementsRequest, getBrowserElements, getBrowserScreenshot, BrowserScreenshotRequest, getBrowserSnapshot, listDispatchNamespaces, createDispatchNamespace, getDispatchNamespace, deleteDispatchNamespace, getScriptTags, putScriptTags, deleteScriptTag, listScriptsInDispatchNamespace, deleteScriptsInDispatchNamespace, QueueMessagePayload, getScriptSettings, listZoneRulesets, updateZoneEntrypointRuleset, pullQueueMessages, ByteUnits, QueueMessageBatchPayload, sendQueueMessageBatch, AssetManifest, listVpcServices, listCloudflaredTunnels, createCloudflaredTunnel, getCloudflaredTunnel, createVpcService, VpcServiceInput, getVpcService, deleteVpcService, updateVpcService, listFormatsSupportedForMarkdownConversion, convertToMarkdown, DocumentInput, listDnsRecords, createDnsRecord, CreateDnsRecordOpts, getQueueMetrics, getAccountUsage } from '../common/cloudflare_api.ts';
+import { CloudflareApi, HyperdriveOriginInput, createHyperdriveConfig, createLogpushJob, createPubsubBroker, createPubsubNamespace, createQueue, createR2Bucket, deleteHyperdriveConfig, deleteLogpushJob, deletePubsubBroker, deletePubsubNamespace, deletePubsubRevocations, deleteQueue, deleteR2Bucket, deleteTraceWorker, deleteWorkersDomain, generatePubsubCredentials, getAccountDetails, getAsnOverview, getAsns, getKeyMetadata, getKeyValue, getPubsubBroker, getQueue, getR2BucketUsageSummary, getUser, getWorkerAccountSettings, getWorkerServiceMetadata, getWorkerServiceScript, getWorkerServiceSubdomainEnabled, getWorkersSubdomain, listAccounts, listDurableObjects, listDurableObjectsNamespaces, listFlags, listHyperdriveConfigs, listKVNamespaces, listKeys, listLogpushJobs, listMemberships, listAiModels, listPubsubBrokerPublicKeys, listPubsubBrokers, listPubsubNamespaces, listPubsubRevocations, listQueues, listR2Buckets, listScripts, listTraceWorkers, listUserBillingHistory, listWorkerDeployments, listWorkersDomains, listZones, putKeyValue, putWorkerAccountSettings, putWorkersDomain, queryAnalyticsEngine, revokePubsubCredentials, runAiModel, setTraceWorker, setWorkerServiceSubdomainEnabled, updateHyperdriveConfig, updateLogpushJob, updatePubsubBroker, verifyToken, listWorkerVersionedDeployments, updateScriptVersionAllocation, Rule, ackQueueMessages, queryKvRequestAnalytics, queryKvStorageAnalytics, updateQueue, createQueueConsumer, NewQueueConsumer, listQueueConsumers, updateQueueConsumer, deleteQueueConsumer, previewQueueMessages, sendQueueMessage, listR2EventNotificationRules, createR2EventNotificationRule, EventNotificationRuleInput, deleteR2EventNotificationRule, R2EvenNotificationAction, listPipelines, createPipeline, PipelineConfig, PipelineCompressionType, getPipeline, updatePipeline, Pipeline, deletePipeline, PipelineTransformConfig, listContainersApplications, getContainersApplication, getContainersCustomer, generateContainersImageRegistryCredentials, createContainersApplication, createContainersImageRegistry, ContainersApplicationSchedulingPolicy, ContainersApplicationInput, deleteContainersApplication, ContainersImageRegistryCredentialPermission, CLOUDFLARE_MANAGED_REGISTRY, getBrowserContent, BrowserContentRequest, BrowserJsonRequest, getBrowserJson, BrowserLinksRequest, getBrowserLinks, getBrowserMarkdown, getBrowserPdf, BrowserElementsRequest, getBrowserElements, getBrowserScreenshot, BrowserScreenshotRequest, getBrowserSnapshot, listDispatchNamespaces, createDispatchNamespace, getDispatchNamespace, deleteDispatchNamespace, getScriptTags, putScriptTags, deleteScriptTag, listScriptsInDispatchNamespace, deleteScriptsInDispatchNamespace, QueueMessagePayload, getScriptSettings, listZoneRulesets, updateZoneEntrypointRuleset, pullQueueMessages, ByteUnits, QueueMessageBatchPayload, sendQueueMessageBatch, AssetManifest, listVpcServices, listCloudflaredTunnels, createCloudflaredTunnel, getCloudflaredTunnel, createVpcService, VpcServiceInput, getVpcService, deleteVpcService, updateVpcService, listFormatsSupportedForMarkdownConversion, convertToMarkdown, DocumentInput, listDnsRecords, createDnsRecord, CreateDnsRecordOpts, getQueueMetrics, getAccountUsage, listK2Streams, getK2Stream, createK2Stream, updateK2Stream, deleteK2Stream, listK2StreamSubscriptions, listK2Subscriptions, getK2Subscription, createK2Subscription, deleteK2Subscription, consumeK2Records, acknowledgeK2Batch, extendK2BatchLease, releaseK2Batch, produceK2Records } from '../common/cloudflare_api.ts';
 import { check, checkMatches, checkMatchesReturnMatcher, isValidUuid, tryParseUrl } from '../common/check.ts';
 import { Bytes } from '../common/bytes.ts';
 import { denoflareCliCommand, parseOptionalIntegerOption, parseOptionalStringOption } from './cli_common.ts';
@@ -1614,6 +1614,7 @@ function cfapiCommand() {
     rt.subcommandGroup();
     cc(rt);
     wfp(rt);
+    k2(rt);
 
     return rt;
 }
@@ -1890,6 +1891,162 @@ function wfp(rt: CliCommand<unknown>) {
 
     rt.subcommand(wfp, (args, options) => {
         wfp.routeSubcommand(args, options);
+    });
+}
+
+function k2(rt: CliCommand<unknown>) {
+    const k2Command = (name: string, description: string) => denoflareCliCommand([ 'cfapi', 'k2', name ], description);
+
+    const k2 = denoflareCliCommand([ 'cfapi', 'k2' ], 'K2-specific APIs');
+
+    function addK2<T>(c: CliCommand<T>, handler: ApiHandler<T>) {
+        k2.subcommand(c.include(commandOptionsForConfig), makeSubcommandHandler(c, handler));
+    }
+
+    const streamSettings = (opts: { httpEnabled?: boolean, httpAuthentication?: boolean, corsOrigin?: string[], retentionSeconds?: number, workerBindingEnabled?: boolean }) => {
+        const { httpEnabled, httpAuthentication, corsOrigin, retentionSeconds, workerBindingEnabled } = opts;
+        return {
+            http: httpEnabled === undefined && httpAuthentication === undefined && corsOrigin === undefined ? undefined : {
+                enabled: httpEnabled ?? false,
+                authentication: httpAuthentication,
+                cors: corsOrigin === undefined ? undefined : { origins: corsOrigin },
+            },
+            retentionSeconds,
+            workerBinding: workerBindingEnabled === undefined ? undefined : { enabled: workerBindingEnabled },
+        };
+    };
+
+    addK2(k2Command('list-streams', 'List K2 streams')
+            .option('name', 'string', 'Filter by name (case-insensitive substring)')
+            .option('page', 'integer', 'Result page number')
+            .option('perPage', 'integer', 'Results per page')
+        , async (accountId, apiToken, { name, page, perPage }) => {
+        const value = await listK2Streams({ accountId, apiToken, name, page, perPage });
+        console.log(value);
+    });
+
+    addK2(k2Command('get-stream', 'Get a K2 stream').arg('streamId', 'string', 'Stream ID')
+        , async (accountId, apiToken, { streamId }) => {
+        const value = await getK2Stream({ accountId, apiToken, streamId });
+        console.log(value);
+    });
+
+    addK2(k2Command('create-stream', 'Create a K2 stream')
+            .arg('name', 'string', 'Stream name')
+            .option('httpEnabled', 'boolean', 'Enable the HTTP endpoint')
+            .option('httpAuthentication', 'boolean', 'Require an API token for the HTTP endpoint (default: true when enabled)')
+            .option('corsOrigin', 'strings', 'Allowed CORS origins for the HTTP endpoint (default: * when enabled)')
+            .option('retentionSeconds', 'integer', 'Record retention period in seconds (default: 604800)', { min: 3600, max: 2592000 })
+            .option('workerBindingEnabled', 'boolean', 'Allow Workers bindings to produce records')
+        , async (accountId, apiToken, opts) => {
+        const { name } = opts;
+        const stream = await createK2Stream({ accountId, apiToken, name, ...streamSettings(opts) });
+        console.log(stream);
+    });
+
+    addK2(k2Command('update-stream', 'Update a K2 stream')
+            .arg('streamId', 'string', 'Stream ID')
+            .option('httpEnabled', 'boolean', 'Enable the HTTP endpoint')
+            .option('httpAuthentication', 'boolean', 'Require an API token for the HTTP endpoint')
+            .option('corsOrigin', 'strings', 'Allowed CORS origins for the HTTP endpoint')
+            .option('retentionSeconds', 'integer', 'Record retention period in seconds', { min: 3600, max: 2592000 })
+            .option('workerBindingEnabled', 'boolean', 'Allow Workers bindings to produce records')
+        , async (accountId, apiToken, opts) => {
+        const { streamId } = opts;
+        const stream = await updateK2Stream({ accountId, apiToken, streamId, ...streamSettings(opts) });
+        console.log(stream);
+    });
+
+    addK2(k2Command('delete-stream', 'Delete a K2 stream').arg('streamId', 'string', 'Stream ID')
+        , async (accountId, apiToken, { streamId }) => {
+        await deleteK2Stream({ accountId, apiToken, streamId });
+    });
+
+    addK2(k2Command('list-stream-subscriptions', 'List a stream\'s subscriptions, with consumer lag').arg('streamId', 'string', 'Stream ID')
+        , async (accountId, apiToken, { streamId }) => {
+        const value = await listK2StreamSubscriptions({ accountId, apiToken, streamId });
+        console.log(value);
+    });
+
+    addK2(k2Command('list-subscriptions', 'List a stream\'s subscriptions via the data plane (no consumer lag)')
+            .arg('streamId', 'string', 'Stream ID')
+            .option('name', 'string', 'Filter by exact subscription name (at most one result)')
+        , async (_accountId, apiToken, { streamId, name }) => {
+        const value = await listK2Subscriptions({ streamId, apiToken, name });
+        console.log(value);
+    });
+
+    addK2(k2Command('get-subscription', 'Get a subscription').arg('streamId', 'string', 'Stream ID').arg('subscriptionId', 'string', 'Subscription ID')
+        , async (_accountId, apiToken, { streamId, subscriptionId }) => {
+        const value = await getK2Subscription({ streamId, apiToken, subscriptionId });
+        console.log(value);
+    });
+
+    addK2(k2Command('create-subscription', 'Create a subscription')
+            .arg('streamId', 'string', 'Stream ID')
+            .arg('name', 'string', 'Subscription name')
+            .option('startAt', 'enum', 'Where to start reading (default: earliest)', { value: 'earliest', default: true }, { value: 'latest' })
+        , async (_accountId, apiToken, { streamId, name, startAt = 'earliest' }) => {
+        const value = await createK2Subscription({ streamId, apiToken, name, startAt: startAt as 'earliest' | 'latest' });
+        console.log(value);
+    });
+
+    addK2(k2Command('delete-subscription', 'Delete a subscription').arg('streamId', 'string', 'Stream ID').arg('subscriptionId', 'string', 'Subscription ID')
+        , async (_accountId, apiToken, { streamId, subscriptionId }) => {
+        await deleteK2Subscription({ streamId, apiToken, subscriptionId });
+    });
+
+    addK2(k2Command('consume-records', 'Consume a batch of records')
+            .arg('streamId', 'string', 'Stream ID')
+            .arg('subscriptionId', 'string', 'Subscription ID')
+            .option('maxRecords', 'required-integer', 'Maximum number of records to return', { min: 1, max: 10000 })
+            .option('workerId', 'required-string', 'Identifier of the consumer process')
+        , async (_accountId, apiToken, { streamId, subscriptionId, maxRecords, workerId }) => {
+        const value = await consumeK2Records({ streamId, apiToken, subscriptionId, maxRecords, workerId });
+        console.log(value);
+    });
+
+    addK2(k2Command('ack-batch', 'Acknowledge a batch').arg('streamId', 'string', 'Stream ID').arg('subscriptionId', 'string', 'Subscription ID').arg('batchId', 'string', 'Batch ID')
+            .option('workerId', 'required-string', 'Identifier of the consumer process')
+        , async (_accountId, apiToken, { streamId, subscriptionId, batchId, workerId }) => {
+        await acknowledgeK2Batch({ streamId, apiToken, subscriptionId, batchId, workerId });
+    });
+
+    addK2(k2Command('extend-batch', 'Extend a batch lease').arg('streamId', 'string', 'Stream ID').arg('subscriptionId', 'string', 'Subscription ID').arg('batchId', 'string', 'Batch ID')
+            .option('workerId', 'required-string', 'Identifier of the consumer process')
+        , async (_accountId, apiToken, { streamId, subscriptionId, batchId, workerId }) => {
+        const value = await extendK2BatchLease({ streamId, apiToken, subscriptionId, batchId, workerId });
+        console.log(value);
+    });
+
+    addK2(k2Command('release-batch', 'Release a batch for redelivery').arg('streamId', 'string', 'Stream ID').arg('subscriptionId', 'string', 'Subscription ID').arg('batchId', 'string', 'Batch ID')
+            .option('workerId', 'required-string', 'Identifier of the consumer process')
+        , async (_accountId, apiToken, { streamId, subscriptionId, batchId, workerId }) => {
+        await releaseK2Batch({ streamId, apiToken, subscriptionId, batchId, workerId });
+    });
+
+    addK2(k2Command('produce-records', 'Produce records to a stream')
+            .arg('streamId', 'string', 'Stream ID')
+            .option('base64', 'strings', 'Record content as base64 (repeat for multiple records)')
+            .option('text', 'strings', 'Record content as utf-8 text (repeat for multiple records)')
+            .option('url', 'strings', 'Record content as url contents (repeat for multiple records)')
+            .option('file', 'strings', 'Record content as file contents (repeat for multiple records)')
+            .option('header', 'name-value-pairs', 'Record header, name=value (repeat; applied to all records)')
+        , async (_accountId, apiToken, { streamId, base64, text, url, file, header }) => {
+        const contents: string[] = [];
+        for (const b64 of base64 ?? []) contents.push(b64);
+        for (const t of text ?? []) contents.push(Bytes.ofUtf8(t).base64());
+        for (const u of url ?? []) {
+            const res = await fetch(u);
+            if (!res.ok) throw new Error(`Unexpected fetch status ${res.status} for ${u}`);
+            contents.push(new Bytes(new Uint8Array(await res.arrayBuffer())).base64());
+        }
+        for (const f of file ?? []) contents.push(new Bytes(await Deno.readFile(f)).base64());
+        await produceK2Records({ streamId, apiToken, records: contents.map(v => ({ content: v, headers: header })) });
+    });
+
+    rt.subcommand(k2, (args, options) => {
+        k2.routeSubcommand(args, options);
     });
 }
 

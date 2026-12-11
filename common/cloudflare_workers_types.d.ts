@@ -2100,3 +2100,34 @@ export type TailResponse = {
 }
 
 //#endregion
+
+//#region K2
+
+/** A producer binding to a K2 stream. */
+export interface K2Producer {
+    /** Atomically appends a batch of opaque records to the stream.
+     * 
+     * Every record in a batch must use the same content type: all `ArrayBuffer`s or all `Uint8Array`s.
+     * Content must be bytes; strings and base64 are not accepted.
+     * 
+     * The returned promise resolves with the append outcome; a rejected promise means the RPC transport failed and the outcome is unknown.
+     * Retry only when the returned error explicitly allows it. */
+    send(records: K2Record<ArrayBuffer>[] | K2Record<Uint8Array>[]): Promise<K2ProduceResult>;
+}
+
+/** An opaque K2 record with optional application headers. */
+export interface K2Record<T extends ArrayBuffer | Uint8Array> {
+    /** The record content, as bytes. */
+    content: T;
+
+    /** Application headers attached to the record. */
+    headers?: Record<string, string>;
+}
+
+/** A complete-batch append outcome. An unsuccessful append may have committed. */
+export type K2ProduceResult = { success: true } | {
+    success: false;
+    error: { code: number; message: string; retryable: boolean };
+};
+
+//#endregion

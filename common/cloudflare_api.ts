@@ -3472,6 +3472,195 @@ export async function getAccountUsage(opts: { accountId: string, apiToken: strin
 
 //#endregion
 
+//#region K2
+
+// https://developers.cloudflare.com/api/k2/streams/methods/list/
+export async function listK2Streams(opts: { accountId: string, apiToken: string, name?: string, page?: number, perPage?: number }): Promise<readonly K2Stream[]> {
+    const { accountId, apiToken, name, page, perPage } = opts;
+    const url = new URL(`${computeAccountBaseUrl(accountId)}/k2/streams`);
+    if (typeof name === 'string') url.searchParams.set('name', name);
+    if (typeof page === 'number') url.searchParams.set('page', String(page));
+    if (typeof perPage === 'number') url.searchParams.set('per_page', String(perPage));
+    return (await execute<readonly K2Stream[]>('listK2Streams', 'GET', url.toString(), apiToken)).result;
+}
+
+// https://developers.cloudflare.com/api/k2/streams/methods/get/
+export async function getK2Stream(opts: { accountId: string, apiToken: string, streamId: string }): Promise<K2Stream> {
+    const { accountId, apiToken, streamId } = opts;
+    const url = `${computeAccountBaseUrl(accountId)}/k2/streams/${streamId}`;
+    return (await execute<K2Stream>('getK2Stream', 'GET', url, apiToken)).result;
+}
+
+// https://developers.cloudflare.com/api/k2/streams/methods/create/
+export async function createK2Stream(opts: { accountId: string, apiToken: string, name: string, http?: K2StreamHttpInput, retentionSeconds?: number, workerBinding?: K2StreamWorkerBindingInput }): Promise<K2Stream> {
+    const { accountId, apiToken, name, http, retentionSeconds: retention_seconds, workerBinding: worker_binding } = opts;
+    const url = `${computeAccountBaseUrl(accountId)}/k2/streams`;
+    return (await execute<K2Stream>('createK2Stream', 'POST', url, apiToken, { name, http, retention_seconds, worker_binding })).result;
+}
+
+// https://developers.cloudflare.com/api/k2/streams/methods/update/
+export async function updateK2Stream(opts: { accountId: string, apiToken: string, streamId: string, http?: K2StreamHttpInput, retentionSeconds?: number, workerBinding?: K2StreamWorkerBindingInput }): Promise<K2Stream> {
+    const { accountId, apiToken, streamId, http, retentionSeconds: retention_seconds, workerBinding: worker_binding } = opts;
+    const url = `${computeAccountBaseUrl(accountId)}/k2/streams/${streamId}`;
+    return (await execute<K2Stream>('updateK2Stream', 'PATCH', url, apiToken, { http, retention_seconds, worker_binding })).result;
+}
+
+// https://developers.cloudflare.com/api/k2/streams/methods/delete/
+export async function deleteK2Stream(opts: { accountId: string, apiToken: string, streamId: string }): Promise<void> {
+    const { accountId, apiToken, streamId } = opts;
+    const url = `${computeAccountBaseUrl(accountId)}/k2/streams/${streamId}`;
+    await execute('deleteK2Stream', 'DELETE', url, apiToken);
+}
+
+// https://developers.cloudflare.com/api/k2/streams/subscriptions/methods/list/
+export async function listK2StreamSubscriptions(opts: { accountId: string, apiToken: string, streamId: string }): Promise<readonly K2StreamSubscription[]> {
+    const { accountId, apiToken, streamId } = opts;
+    const url = `${computeAccountBaseUrl(accountId)}/k2/streams/${streamId}/subscriptions`;
+    return (await execute<readonly K2StreamSubscription[]>('listK2StreamSubscriptions', 'GET', url, apiToken)).result;
+}
+
+export type K2StreamHttpInput = {
+    enabled: boolean, // whether the HTTP endpoint accepts records; disabling HTTP keeps authentication and cors, so enabling it again restores them
+    authentication?: boolean, // whether the HTTP endpoint requires an API token with K2 produce permission; defaults to true when HTTP is enabled without a stored value
+    cors?: {
+        origins?: string[], // allows browser requests from these HTTP or HTTPS origins; use a wildcard only as the sole origin; defaults to ['*'] when HTTP is enabled without stored origins
+    },
+}
+
+export type K2StreamWorkerBindingInput = {
+    enabled: boolean, // whether Workers bindings can produce records to the stream
+}
+
+export interface K2Stream {
+    readonly id: string; // e.g. 053e105f4ecef8ad9ca31a8372d0c353
+    readonly name: string; // e.g. my_k2_stream
+    readonly endpoint: string; // base HTTP endpoint for producing and consuming records, e.g. https://053e105f4ecef8ad9ca31a8372d0c353.k2.cloudflarestorage.com
+    readonly retention_seconds: number; // 1 hour (3600) to 30 days (2592000), e.g. 604800
+    readonly http: {
+        readonly enabled: boolean;
+        readonly authentication?: boolean;
+        readonly cors?: {
+            readonly origins?: readonly string[];
+        };
+    };
+    readonly worker_binding: {
+        readonly enabled: boolean;
+    };
+    readonly created_at: string; // e.g. 2019-08-24T14:15:22Z
+    readonly modified_at: string;
+}
+
+export interface K2Subscription {
+    readonly id: string; // e.g. 7c1e9b2a4d6f4e8a9b0c1d2e3f4a5b6c
+    readonly name: string; // e.g. orders_processor
+    readonly start_at: {
+        readonly type: 'earliest' | 'latest'; // starts at the oldest retained record or at the end of the stream
+    };
+    readonly created_at: string; // e.g. 2019-08-24T14:15:22Z
+    readonly modified_at: string;
+}
+
+export interface K2StreamSubscription extends K2Subscription {
+    readonly lag: { // uses committed positions, not reserved read positions
+        readonly status: 'available' | 'unsupported' | 'unavailable'; // unsupported means the subscription or stream topology cannot be measured; unavailable means a required observation failed or was inconsistent
+        readonly records: string | null; // decimal-string distance from the subscription's committed position to the observed exclusive stream tail, in records; null unless status is available
+    };
+}
+
+// Data-plane operations go to the stream's endpoint, https://<stream_id>.k2.cloudflarestorage.com:
+
+function computeK2StreamBaseUrl(streamId: string): string {
+    return `https://${streamId}.k2.cloudflarestorage.com`;
+}
+
+// https://developers.cloudflare.com/api/k2/data/consume/subscriptions/methods/list/
+export async function listK2Subscriptions(opts: { streamId: string, apiToken: string, name?: string }): Promise<readonly K2Subscription[]> {
+    const { streamId, apiToken, name } = opts;
+    const url = new URL(`${computeK2StreamBaseUrl(streamId)}/subscriptions`);
+    if (typeof name === 'string') url.searchParams.set('name', name);
+    return (await execute<readonly K2Subscription[]>('listK2Subscriptions', 'GET', url.toString(), apiToken)).result;
+}
+
+// https://developers.cloudflare.com/api/k2/data/consume/subscriptions/methods/get/
+export async function getK2Subscription(opts: { streamId: string, apiToken: string, subscriptionId: string }): Promise<K2Subscription> {
+    const { streamId, apiToken, subscriptionId } = opts;
+    const url = `${computeK2StreamBaseUrl(streamId)}/subscriptions/${subscriptionId}`;
+    return (await execute<K2Subscription>('getK2Subscription', 'GET', url, apiToken)).result;
+}
+
+// https://developers.cloudflare.com/api/k2/data/consume/subscriptions/methods/create/
+export async function createK2Subscription(opts: { streamId: string, apiToken: string, name: string, startAt: 'earliest' | 'latest' }): Promise<{ id: string }> {
+    const { streamId, apiToken, name, startAt: start_at } = opts;
+    const url = `${computeK2StreamBaseUrl(streamId)}/subscriptions`;
+    return (await execute<{ id: string }>('createK2Subscription', 'POST', url, apiToken, { name, start_at: { type: start_at } })).result;
+}
+
+// https://developers.cloudflare.com/api/k2/data/consume/subscriptions/methods/delete/
+export async function deleteK2Subscription(opts: { streamId: string, apiToken: string, subscriptionId: string }): Promise<void> {
+    const { streamId, apiToken, subscriptionId } = opts;
+    const url = `${computeK2StreamBaseUrl(streamId)}/subscriptions/${subscriptionId}`;
+    await execute('deleteK2Subscription', 'DELETE', url, apiToken);
+}
+
+// https://developers.cloudflare.com/api/k2/data/consume/methods/records/
+export async function consumeK2Records(opts: { streamId: string, apiToken: string, subscriptionId: string, maxRecords: number, workerId: string }): Promise<K2ConsumeBatch> {
+    const { streamId, apiToken, subscriptionId, maxRecords: max_records, workerId: worker_id } = opts;
+    const url = `${computeK2StreamBaseUrl(streamId)}/subscriptions/${subscriptionId}/consume`;
+    return (await execute<K2ConsumeBatch>('consumeK2Records', 'POST', url, apiToken, { max_records, worker_id })).result;
+}
+
+export interface K2ConsumeBatch {
+    readonly batch_id: string | null; // identifies the delivered batch for ACK, NACK, and extend; null when the response contains no records
+    readonly leased_until_ms: number | null; // when the lease on the batch expires, in epoch milliseconds; ACK or NACK the batch before then; null when the response contains no records
+    readonly records: readonly K2Record[];
+}
+
+export interface K2Record {
+    readonly content: string; // standard base64, e.g. eyJvcmRlcl9pZCI6MTAwMX0=
+    readonly timestamp_ms: number; // when K2 received the record, in epoch milliseconds, e.g. 1759737600000
+    readonly headers?: Record<string, string>; // metadata the producer attached to the record; omitted when the record carries none
+}
+
+// https://developers.cloudflare.com/api/k2/data/consume/batches/methods/ack/
+export async function acknowledgeK2Batch(opts: { streamId: string, apiToken: string, subscriptionId: string, batchId: string, workerId: string }): Promise<void> {
+    const { streamId, apiToken, subscriptionId, batchId, workerId: worker_id } = opts;
+    const url = `${computeK2StreamBaseUrl(streamId)}/subscriptions/${subscriptionId}/batches/${batchId}/ack`;
+    await execute('acknowledgeK2Batch', 'POST', url, apiToken, { worker_id });
+}
+
+// https://developers.cloudflare.com/api/k2/data/consume/batches/methods/extend/
+export async function extendK2BatchLease(opts: { streamId: string, apiToken: string, subscriptionId: string, batchId: string, workerId: string }): Promise<K2BatchLease> {
+    const { streamId, apiToken, subscriptionId, batchId, workerId: worker_id } = opts;
+    const url = `${computeK2StreamBaseUrl(streamId)}/subscriptions/${subscriptionId}/batches/${batchId}/extend`;
+    return (await execute<K2BatchLease>('extendK2BatchLease', 'POST', url, apiToken, { worker_id })).result;
+}
+
+export interface K2BatchLease {
+    readonly leased_until_ms: number; // the new lease expiry, in epoch milliseconds, e.g. 1759738200000
+}
+
+// https://developers.cloudflare.com/api/k2/data/consume/batches/methods/nack/
+export async function releaseK2Batch(opts: { streamId: string, apiToken: string, subscriptionId: string, batchId: string, workerId: string }): Promise<void> {
+    const { streamId, apiToken, subscriptionId, batchId, workerId: worker_id } = opts;
+    const url = `${computeK2StreamBaseUrl(streamId)}/subscriptions/${subscriptionId}/batches/${batchId}/nack`;
+    await execute('releaseK2Batch', 'POST', url, apiToken, { worker_id });
+}
+
+// https://developers.cloudflare.com/api/k2/data/produce/methods/records/
+export async function produceK2Records(opts: { streamId: string, apiToken: string, records: readonly K2RecordInput[] }): Promise<void> {
+    const { streamId, apiToken, records } = opts;
+    const url = `${computeK2StreamBaseUrl(streamId)}/produce`;
+    // Produce errors use a `success` and `error` body instead of the standard `errors` array.
+    await execute<unknown>('produceK2Records', 'POST', url, apiToken, { records }, 'json', undefined, { nonStandardResponse: true });
+}
+
+export type K2RecordInput = {
+    content: string, // standard base64; empty content is valid, e.g. eyJvcmRlcl9pZCI6MTAwMX0=
+    headers?: Record<string, string>, // metadata about the record, e.g. { 'event-type': 'order.created' }
+}
+
+//#endregion
+
 export class CloudflareApi {
     static DEBUG = false;
     static URL_TRANSFORMER: (url: string) => string = v => v;
