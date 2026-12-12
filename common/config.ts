@@ -139,7 +139,7 @@ export interface Script {
 }
 
 /** Binding definition for a worker script environment variable */
-export type Binding = TextBinding | SecretBinding | KVNamespaceBinding | DONamespaceBinding | WasmModuleBinding | ServiceBinding | R2BucketBinding | AnalyticsEngineBinding | D1DatabaseBinding | QueueBinding | SecretKeyBinding | BrowserBinding | AiBinding | HyperdriveBinding | VersionMetadataBinding | SendEmailBinding | RatelimitBinding | DispatchNamespaceBinding | AssetsBinding | VpcServiceBinding | WorkerLoaderBinding;
+export type Binding = TextBinding | SecretBinding | KVNamespaceBinding | DONamespaceBinding | WasmModuleBinding | ServiceBinding | R2BucketBinding | AnalyticsEngineBinding | D1DatabaseBinding | QueueBinding | SecretKeyBinding | BrowserBinding | AiBinding | HyperdriveBinding | VersionMetadataBinding | SendEmailBinding | RatelimitBinding | DispatchNamespaceBinding | AssetsBinding | VpcServiceBinding | WorkerLoaderBinding | K2Binding;
 
 /** Plain-text environment variable binding */
 export interface TextBinding {
@@ -317,6 +317,13 @@ export interface WorkerLoaderBinding {
     readonly workerLoader: string;
 }
 
+/** K2 environment variable binding */
+export interface K2Binding {
+
+    /** K2 stream ID. */
+    readonly k2Stream: string;
+}
+
 /** Profile definition, Cloudflare credentials to use when deploying via `push`, or running locally with `serve` using real KV storage. */
 export interface Profile {
 
@@ -444,4 +451,9 @@ export function isVpcServiceBinding(binding: Binding): binding is VpcServiceBind
 export function isWorkerLoaderBinding(binding: Binding): binding is WorkerLoaderBinding {
     // deno-lint-ignore no-explicit-any
     return typeof (binding as any).workerLoader === 'string';
+}
+
+export function isK2Binding(binding: Binding): binding is K2Binding {
+    // deno-lint-ignore no-explicit-any
+    return typeof (binding as any).k2Stream === 'string';
 }

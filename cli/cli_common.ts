@@ -110,6 +110,7 @@ export function commandOptionsForInputBindings(command: CliCommand<unknown>) {
         .option('dispatchNamespaceBinding', 'strings', 'Dispatch namespace (Workers for Platforms) environment variable binding, overrides config', { hint: 'name:dispatch-namespace-name:(outbound:service=my-script-name,...)' })
         .option('vpcServiceBinding', 'strings', 'VPC Service environment variable binding, overrides config', { hint: 'name:vpc-service-id' })
         .option('workerLoaderBinding', 'strings', 'Worker loader environment variable binding, overrides config', { hint: 'name' })
+        .option('k2Binding', 'strings', 'K2 environment variable binding, overrides config', { hint: 'name:k2-stream-id' })
         ;
 }
 
@@ -175,6 +176,10 @@ export function parseInputBindingsFromOptions(options: Record<string, unknown>):
     for (const vpcServiceBinding of parseOptionalStringOptions('vpc-service-binding', options) || []) {
         const [ _, name, vpcService ] = checkMatchesReturnMatcher('vpc-service-binding', vpcServiceBinding, pattern);
         rt[name] = { vpcService };
+    }
+    for (const k2Binding of parseOptionalStringOptions('k2-binding', options) || []) {
+        const [ _, name, k2Stream ] = checkMatchesReturnMatcher('k2-binding', k2Binding, pattern);
+        rt[name] = { k2Stream };
     }
     return rt;
 }

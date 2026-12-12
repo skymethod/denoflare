@@ -300,7 +300,7 @@ export interface ScriptVersionAllocationResult {
     readonly id: string; // versioned-deployment id
 }
 
-export type Binding = PlainTextBinding | SecretTextBinding | KvNamespaceBinding | DurableObjectNamespaceBinding | WasmModuleBinding | ServiceBinding | R2BucketBinding | AnalyticsEngineBinding | D1DatabaseBinding | QueueBinding | SecretKeyBinding | BrowserBinding | AiBinding | HyperdriveBinding | VersionMetadataBinding | SendEmailBinding | RatelimitBinding | DispatchNamespaceBinding | AssetsBinding | VpcServiceBinding | WorkerLoaderBinding;
+export type Binding = PlainTextBinding | SecretTextBinding | KvNamespaceBinding | DurableObjectNamespaceBinding | WasmModuleBinding | ServiceBinding | R2BucketBinding | AnalyticsEngineBinding | D1DatabaseBinding | QueueBinding | SecretKeyBinding | BrowserBinding | AiBinding | HyperdriveBinding | VersionMetadataBinding | SendEmailBinding | RatelimitBinding | DispatchNamespaceBinding | AssetsBinding | VpcServiceBinding | WorkerLoaderBinding | K2Binding;
 
 export interface PlainTextBinding {
     readonly type: 'plain_text';
@@ -435,6 +435,12 @@ export interface VpcServiceBinding {
 export interface WorkerLoaderBinding {
     readonly type: 'worker_loader';
     readonly name: string;
+}
+
+export interface K2Binding {
+    readonly type: 'k2';
+    readonly name: string;
+    readonly stream: string;
 }
 
 // this is likely not correct, but it works to delete obsolete DO classes at least

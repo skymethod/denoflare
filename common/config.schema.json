@@ -265,6 +265,17 @@
                                                     "type": "string"
                                                 }
                                             }
+                                        },
+                                        {
+                                            "type": "object",
+                                            "description": "K2 environment variable binding",
+                                            "required": [ "k2Stream" ],
+                                            "properties": {
+                                                "k2Stream": {
+                                                    "description": "K2 stream ID.",
+                                                    "type": "string"
+                                                }
+                                            }
                                         }
                                     ]
                                 }
