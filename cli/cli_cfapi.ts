@@ -2001,8 +2001,14 @@ function k2(rt: CliCommand<unknown>) {
             .arg('subscriptionId', 'string', 'Subscription ID')
             .option('maxRecords', 'required-integer', 'Maximum number of records to return', { min: 1, max: 10000 })
             .option('workerId', 'required-string', 'Identifier of the consumer process')
-        , async (_accountId, apiToken, { streamId, subscriptionId, maxRecords, workerId }) => {
+            .option('text', 'boolean', 'Format contents to text')
+        , async (_accountId, apiToken, { streamId, subscriptionId, maxRecords, workerId, text }) => {
         const value = await consumeK2Records({ streamId, apiToken, subscriptionId, maxRecords, workerId });
+        if (text) {
+            for (const record of value.records) {
+                (record as { content: string }).content = Bytes.ofBase64(record.content).utf8();
+            }
+        }
         console.log(value);
     });
 
