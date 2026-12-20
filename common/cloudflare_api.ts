@@ -1,5 +1,5 @@
 
-import { AiModelInput, AiModelOutput, D1QueryMetadata } from './cloudflare_workers_types.d.ts';
+import { AiModelInput, AiModelOutput, D1QueryMetadata, Jurisdiction } from './cloudflare_workers_types.d.ts';
 import { Uint8Array_ } from './uint8array_.ts';
 
 //#region Durable objects
@@ -27,6 +27,18 @@ export async function deleteDurableObjectsNamespace(opts: { accountId: string, a
     const { accountId, apiToken, namespaceId } = opts;
     const url = `${computeAccountBaseUrl(accountId)}/workers/durable_objects/namespaces/${namespaceId}`;
     await execute('deleteDurableObjectsNamespace', 'DELETE', url, apiToken);
+}
+
+// https://developers.cloudflare.com/api/durable-objects/namespaces/methods/export/
+export async function exportDurableObject(opts: { accountId: string, apiToken: string, namespaceId: string, durableObjectId?: string, durableObjectName?: string, jurisdiction?: Jurisdiction, bookmark?: string, timestamp?: string }): Promise<Uint8Array> {
+    const { accountId, apiToken, namespaceId, durableObjectId, durableObjectName, jurisdiction, bookmark, timestamp } = opts;
+    const url = new URL(`${computeAccountBaseUrl(accountId)}/workers/durable_objects/namespaces/${namespaceId}/export`);
+    if (typeof durableObjectId === 'string') url.searchParams.set('durable_object_id', durableObjectId);
+    if (typeof durableObjectName === 'string') url.searchParams.set('durable_object_name', durableObjectName);
+    if (typeof jurisdiction === 'string') url.searchParams.set('jurisdiction', jurisdiction);
+    if (typeof bookmark === 'string') url.searchParams.set('bookmark', bookmark);
+    if (typeof timestamp === 'string') url.searchParams.set('timestamp', timestamp);
+    return await execute('exportDurableObject', 'GET', url.toString(), apiToken, undefined, 'bytes');
 }
 
 export interface DurableObjectsNamespace {
@@ -3678,6 +3690,7 @@ const APPLICATION_JSON = 'application/json';
 const APPLICATION_JSON_UTF8 = 'application/json; charset=utf-8';
 const APPLICATION_OCTET_STREAM = 'application/octet-stream';
 const APPLICATION_PDF = 'application/pdf';
+const APPLICATION_ZIP = 'application/zip';
 const IMAGE_PNG = 'image/png';
 const IMAGE_JPEG = 'image/jpeg';
 const IMAGE_WEBP = 'image/webp';
@@ -3726,7 +3739,7 @@ async function execute<Result>(op: string, method: 'GET' | 'POST' | 'PUT' | 'DEL
     if (CloudflareApi.DEBUG) console.log(`${fetchResponse.status} ${fetchResponse.url}`);
     if (CloudflareApi.DEBUG) console.log([...fetchResponse.headers].map(v => v.join(': ')).join('\n'));
     const contentType = fetchResponse.headers.get('Content-Type') || '';
-    const knownBinaryContentType = [ APPLICATION_OCTET_STREAM, IMAGE_PNG, APPLICATION_PDF, IMAGE_JPEG, IMAGE_WEBP ].includes(contentType);
+    const knownBinaryContentType = [ APPLICATION_OCTET_STREAM, IMAGE_PNG, APPLICATION_PDF, IMAGE_JPEG, IMAGE_WEBP, APPLICATION_ZIP ].includes(contentType);
     if (responseType === 'empty' && fetchResponse.status >= 200 && fetchResponse.status < 300) {
         if (contentType !== '') throw new Error(`Unexpected content-type (expected none): ${contentType}, fetchResponse=${fetchResponse}, body=${await fetchResponse.text()}`);
         const text = await fetchResponse.text();

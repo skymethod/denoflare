@@ -844,7 +844,7 @@ export interface DurableObjectNamespace {
 
 export type LocationHint = 'wnam' | 'enam' | 'sam' | 'weur' | 'eeur' | 'apac' | 'oc' | 'afr' | 'me';
 
-export type Jurisdiction = 'eu' | 'fedramp' | 'fedramp-high';
+export type Jurisdiction = 'eu' | 'us' | 'fedramp' | 'fedramp-high';
 
 // https://developers.cloudflare.com/workers/runtime-apis/durable-objects#obtaining-an-object-stub
 
