@@ -30,7 +30,7 @@ export async function deleteDurableObjectsNamespace(opts: { accountId: string, a
 }
 
 // https://developers.cloudflare.com/api/durable-objects/namespaces/methods/export/
-export async function exportDurableObject(opts: { accountId: string, apiToken: string, namespaceId: string, durableObjectId?: string, durableObjectName?: string, jurisdiction?: Jurisdiction, bookmark?: string, timestamp?: string }): Promise<Uint8Array> {
+export async function exportDurableObject(opts: { accountId: string, apiToken: string, namespaceId: string, durableObjectId?: string, durableObjectName?: string, jurisdiction?: Jurisdiction, bookmark?: string, timestamp?: string }): Promise<Uint8Array_> {
     const { accountId, apiToken, namespaceId, durableObjectId, durableObjectName, jurisdiction, bookmark, timestamp } = opts;
     const url = new URL(`${computeAccountBaseUrl(accountId)}/workers/durable_objects/namespaces/${namespaceId}/export`);
     if (typeof durableObjectId === 'string') url.searchParams.set('durable_object_id', durableObjectId);
