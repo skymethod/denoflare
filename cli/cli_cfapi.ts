@@ -567,6 +567,7 @@ function cfapiCommand() {
         .option('bookmark', 'string', 'Export as of this point-in-time recovery bookmark (must be at most 30 days old, cannot be used with timestamp)')
         .option('timestamp', 'string', 'Export the newest state in durable storage at or before this RFC 3339 time (must be at most 30 days ago, cannot be used with bookmark)')
     , async (accountId, apiToken, { durableObjectsNamespaceId: namespaceId, outputPath, id: durableObjectId, name: durableObjectName, jurisdiction, bookmark, timestamp }) => {
+        if (durableObjectId === undefined && typeof durableObjectName === 'string' && jurisdiction === undefined) jurisdiction = 'none';
         const bytes = await exportDurableObject({ accountId, apiToken, namespaceId, durableObjectId, durableObjectName, jurisdiction: jurisdiction as Jurisdiction | undefined, bookmark, timestamp });
         await Deno.writeFile(outputPath, bytes);
     });
