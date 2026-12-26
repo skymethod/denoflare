@@ -111,6 +111,7 @@ export function commandOptionsForInputBindings(command: CliCommand<unknown>) {
         .option('vpcServiceBinding', 'strings', 'VPC Service environment variable binding, overrides config', { hint: 'name:vpc-service-id' })
         .option('workerLoaderBinding', 'strings', 'Worker loader environment variable binding, overrides config', { hint: 'name' })
         .option('k2Binding', 'strings', 'K2 environment variable binding, overrides config', { hint: 'name:k2-stream-id' })
+        .option('assetsBinding', 'strings', 'Assets environment variable binding, overrides config', { hint: 'name' })
         ;
 }
 
