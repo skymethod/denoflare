@@ -229,7 +229,7 @@ function cfapiCommand() {
     });
 
     add(apiCommand('upload-script-assets', `Upload a local directory of static assets for a script, returning the JWT completion token`)
-        .arg('scriptName', 'string', 'Local directory')
+        .arg('scriptName', 'string', 'Worker script name (service name)')
         .arg('directory', 'string', 'Local directory')
         .option('inputManifest', 'string', `Input path to read a manifest file of already known uploaded assets. Can be useful if you want to clear local files without deleting the remote assets.`)
         .option('outputManifest', 'string', 'Output path to save the resulting manifest file.')
